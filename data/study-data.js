@@ -4,6 +4,276 @@ window.STUDY_DATA = {
   "examDate": "2027-03-20",
   "entries": [
     {
+      "date": "2026-11-30",
+      "subjects": {
+        "english": {
+          "minutes": 150,
+          "items": [
+            {
+              "text": "两篇听力",
+              "done": null
+            },
+            {
+              "text": "两篇阅读",
+              "done": null
+            },
+            {
+              "text": "记单词",
+              "done": null
+            }
+          ]
+        },
+        "theory": {
+          "minutes": 0,
+          "items": []
+        },
+        "practice": {
+          "minutes": 0,
+          "items": []
+        },
+        "math": {
+          "minutes": 420,
+          "items": [
+            {
+              "text": "多元函数微分",
+              "done": null
+            }
+          ]
+        }
+      },
+      "plans": [
+        {
+          "type": "study",
+          "text": "英语：半套听力"
+        },
+        {
+          "type": "study",
+          "text": "英语：两篇阅读"
+        },
+        {
+          "type": "study",
+          "text": "英语：记单词"
+        },
+        {
+          "type": "study",
+          "text": "数学：二重积分，➕多元函数微分法题目"
+        }
+      ],
+      "summary": "11月30日学习英语两个半小时，内容为两篇听力、两篇阅读和记单词；学习数学七个小时，内容为多元函数微分。明日计划学习英语半套听力、两篇阅读、记单词，以及数学二重积分和多元函数微分法题目。"
+    },
+    {
+      "date": "2026-11-29",
+      "subjects": {
+        "english": {
+          "minutes": 180,
+          "items": [
+            {
+              "text": "半套听力",
+              "done": null
+            },
+            {
+              "text": "两篇阅读",
+              "done": null
+            },
+            {
+              "text": "记单词",
+              "done": null
+            }
+          ]
+        },
+        "theory": {
+          "minutes": 0,
+          "items": []
+        },
+        "practice": {
+          "minutes": 0,
+          "items": []
+        },
+        "math": {
+          "minutes": 450,
+          "items": [
+            {
+              "text": "级数题目",
+              "done": null
+            },
+            {
+              "text": "多元函数微分",
+              "done": null
+            }
+          ]
+        }
+      },
+      "plans": [
+        {
+          "type": "study",
+          "text": "英语：半套听力、两篇阅读、记单词"
+        },
+        {
+          "type": "study",
+          "text": "数学：多元函数微分、做计算题"
+        }
+      ],
+      "summary": "11月29日学习英语三个小时，内容为半套听力、两篇阅读和记单词；学习数学七个半小时，内容为级数题目和多元函数微分。明日计划继续学习英语听读记单词和数学多元函数微分及计算题。"
+    },
+    {
+      "date": "2026-11-28",
+      "subjects": {
+        "english": {
+          "minutes": 180,
+          "items": [
+            {
+              "text": "半套听力",
+              "done": null
+            },
+            {
+              "text": "两篇阅读",
+              "done": null
+            },
+            {
+              "text": "记单词",
+              "done": null
+            }
+          ]
+        },
+        "theory": {
+          "minutes": 0,
+          "items": []
+        },
+        "practice": {
+          "minutes": 0,
+          "items": []
+        },
+        "math": {
+          "minutes": 420,
+          "items": [
+            {
+              "text": "微分方程的题目",
+              "done": null
+            },
+            {
+              "text": "级数的一半",
+              "done": null
+            }
+          ]
+        }
+      },
+      "plans": [
+        {
+          "type": "study",
+          "text": "英语：半套听力、两篇阅读、记单词"
+        },
+        {
+          "type": "study",
+          "text": "数学：级数➕题"
+        }
+      ],
+      "summary": "11月28日学习英语三小时，包括半套听力、两篇阅读和记单词；学习数学七小时，做微分方程的题目和级数的一半。明日计划继续学习英语和数学。"
+    },
+    {
+      "date": "2026-11-27",
+      "subjects": {
+        "english": {
+          "minutes": 150,
+          "items": [
+            {
+              "text": "一套听力",
+              "done": null
+            },
+            {
+              "text": "两篇阅读",
+              "done": null
+            },
+            {
+              "text": "记单词",
+              "done": null
+            }
+          ]
+        },
+        "theory": {
+          "minutes": 0,
+          "items": []
+        },
+        "practice": {
+          "minutes": 0,
+          "items": []
+        },
+        "math": {
+          "minutes": 450,
+          "items": [
+            {
+              "text": "定积分的计算题目",
+              "done": null
+            },
+            {
+              "text": "微分方程",
+              "done": null
+            }
+          ]
+        }
+      },
+      "plans": [
+        {
+          "type": "study",
+          "text": "英语：两篇阅读、记单词"
+        },
+        {
+          "type": "study",
+          "text": "数学：微分方程题目➕级数"
+        }
+      ],
+      "summary": "11月27日学习英语二个半小时，做一套听力、两篇阅读并记单词；学习数学七个半小时，做定积分计算题目和微分方程。明日计划英语做两篇阅读、记单词，数学做微分方程题目和级数。"
+    },
+    {
+      "date": "2026-11-26",
+      "subjects": {
+        "english": {
+          "minutes": 210,
+          "items": [
+            {
+              "text": "一套听力",
+              "done": null
+            },
+            {
+              "text": "两篇阅读",
+              "done": null
+            },
+            {
+              "text": "记单词",
+              "done": null
+            }
+          ]
+        },
+        "theory": {
+          "minutes": 0,
+          "items": []
+        },
+        "practice": {
+          "minutes": 0,
+          "items": []
+        },
+        "math": {
+          "minutes": 480,
+          "items": [
+            {
+              "text": "定积分的计算题目",
+              "done": null
+            }
+          ]
+        }
+      },
+      "plans": [
+        {
+          "type": "study",
+          "text": "英语：两篇阅读、记单词"
+        },
+        {
+          "type": "study",
+          "text": "数学：继续做定积分题目、微分方程"
+        }
+      ],
+      "summary": "11月26日学习英语三个半小时，包括一套听力、两篇阅读和记单词；学习数学八个小时，做定积分的计算题目。明日计划英语做两篇阅读和记单词，数学继续做定积分题目并学微分方程。"
+    },
+    {
       "date": "2026-11-24",
       "subjects": {
         "english": {
@@ -410,37 +680,68 @@ window.STUDY_DATA = {
     }
   ],
   "weeklyReview": {
-    "summary": "本周实际学习以英语和数学为主：英语进行了听力练习、阅读训练和单词整理，数学围绕中值定理及定积分展开练习。整体学习内容集中在这两科，未记录其他科目的学习。",
+    "summary": "本周实际学习集中在英语与数学两科。英语持续进行听力、阅读和单词记忆；数学围绕中值定理、定积分、微分方程与级数做题，并推进多元函数微分。",
     "suggestions": [
       {
         "type": "study",
-        "text": "下周可继续安排英语听力与阅读练习，并保持单词整理，形成稳定的英语学习节奏。"
+        "text": "下周可继续安排英语听力与阅读的常规练习，并保持单词记忆，按实际进度调整题量。"
       },
       {
         "type": "study",
-        "text": "下周可继续推进数学中值定理与定积分的练习，按自己的进度选择是否复习已做内容。"
+        "text": "下周数学可延续级数与多元函数微分的学习，配合计算题巩固，具体内容按自身进度选择。"
       },
       {
         "type": "rest",
         "text": "下周按实际情况留出休息时间，保持学习与休息的平衡。"
       }
     ],
-    "id": "2026-11-23-63e608261e3bf926",
+    "id": "2026-11-23-5a68894a86269c6e",
     "start": "2026-11-23",
-    "end": "2026-11-25",
+    "end": "2026-11-29",
     "nextWeekStart": "2026-11-30",
-    "generatedAt": "2026-11-25T14:41:26.991008+08:00",
-    "recordedDays": 2,
+    "generatedAt": "2026-11-30T21:01:27.474415+08:00",
+    "recordedDays": 6,
     "subjectMinutes": {
-      "english": 360,
+      "english": 1080,
       "theory": 0,
       "practice": 0,
-      "math": 630
+      "math": 2430
     },
-    "totalMinutes": 990,
+    "totalMinutes": 3510,
     "hasUnknownTime": false
   },
   "weeklyReviews": [
+    {
+      "summary": "本周实际学习集中在英语与数学两科。英语持续进行听力、阅读和单词记忆；数学围绕中值定理、定积分、微分方程与级数做题，并推进多元函数微分。",
+      "suggestions": [
+        {
+          "type": "study",
+          "text": "下周可继续安排英语听力与阅读的常规练习，并保持单词记忆，按实际进度调整题量。"
+        },
+        {
+          "type": "study",
+          "text": "下周数学可延续级数与多元函数微分的学习，配合计算题巩固，具体内容按自身进度选择。"
+        },
+        {
+          "type": "rest",
+          "text": "下周按实际情况留出休息时间，保持学习与休息的平衡。"
+        }
+      ],
+      "id": "2026-11-23-5a68894a86269c6e",
+      "start": "2026-11-23",
+      "end": "2026-11-29",
+      "nextWeekStart": "2026-11-30",
+      "generatedAt": "2026-11-30T21:01:27.474415+08:00",
+      "recordedDays": 6,
+      "subjectMinutes": {
+        "english": 1080,
+        "theory": 0,
+        "practice": 0,
+        "math": 2430
+      },
+      "totalMinutes": 3510,
+      "hasUnknownTime": false
+    },
     {
       "summary": "本周实际学习以英语和数学为主：英语进行了听力练习、阅读训练和单词整理，数学围绕中值定理及定积分展开练习。整体学习内容集中在这两科，未记录其他科目的学习。",
       "suggestions": [
