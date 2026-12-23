@@ -1,0 +1,7 @@
+# Original photos stay local. Only metadata-free copies in assets/photos are published.
+/img/
+node_modules/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db

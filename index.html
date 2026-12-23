@@ -1,169 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>摄像头测试</title>
-<style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; }
-  h1 { font-size: 18px; }
-  .row { margin: 10px 0; }
-  button { padding: 8px 16px; font-size: 14px; cursor: pointer; margin-right: 8px; }
-  video { width: 100%; max-width: 640px; background: #000; border-radius: 6px; margin-top: 12px; }
-  #status { margin-top: 12px; padding: 10px; border-radius: 6px; font-size: 14px; white-space: pre-wrap; }
-  .ok   { background: #e6f4ea; color: #137333; }
-  .err  { background: #fce8e6; color: #c5221f; }
-  .info { background: #e8f0fe; color: #1a73e8; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06183b">
+  <meta name="robots" content="noindex, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="一场为你准备的圣诞雪。伸手接住星光，微笑点亮烟花，比个耶拆开礼物。">
+  <meta property="og:title" content="圣诞奇遇 · Merry Christmas">
+  <meta property="og:description" content="一场为你准备的圣诞雪。比个耶，拆开你的礼物。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://abcd123-cpu.github.io/liu-notes/assets/night.webp">
+  <title>圣诞奇遇 · Merry Christmas</title>
+  <link rel="icon" href="./assets/tree.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/type/great-vibes.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="ico-star" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 0C13.45 9.4 14.6 10.55 24 12 14.6 13.45 13.45 14.6 12 24 10.55 14.6 9.4 13.45 0 12 9.4 10.55 10.55 9.4 12 0Z"/>
+      </symbol>
+      <symbol id="ico-camera" viewBox="0 0 24 24">
+        <path d="M3.75 7.5h3l1.5-2.8h7.5l1.5 2.8h3a2 2 0 0 1 2 2v8.8a2 2 0 0 1-2 2H3.75a2 2 0 0 1-2-2V9.5a2 2 0 0 1 2-2Z"/>
+        <circle cx="12" cy="13.5" r="4.1"/>
+      </symbol>
+      <symbol id="ico-music" viewBox="0 0 24 24">
+        <path d="M9 17.5V5L20 2.8v12.6M9 8.4l11-2.2"/>
+        <ellipse cx="6" cy="17.9" rx="3.1" ry="2.5" transform="rotate(-18 6 17.9)"/>
+        <ellipse cx="17" cy="15.6" rx="3.1" ry="2.5" transform="rotate(-18 17 15.6)"/>
+      </symbol>
+      <symbol id="ico-expand" viewBox="0 0 24 24">
+        <path d="M3.5 9V4.5a1 1 0 0 1 1-1H9m6 0h4.5a1 1 0 0 1 1 1V9m0 6v4.5a1 1 0 0 1-1 1H15m-6 0H4.5a1 1 0 0 1-1-1V15"/>
+      </symbol>
+      <symbol id="ico-collapse" viewBox="0 0 24 24">
+        <path d="M3 9h5a1 1 0 0 0 1-1V3m6 0v5a1 1 0 0 0 1 1h5M3 15h5a1 1 0 0 1 1 1v5m6 0v-5a1 1 0 0 1 1-1h5"/>
+      </symbol>
+      <symbol id="ico-guide" viewBox="0 0 24 24">
+        <path d="M12 6.1c-3.1-2.2-6.4-2.5-10-1.5v14c3.6-1 6.9-.7 10 1.5 3.1-2.2 6.4-2.5 10-1.5v-14c-3.6-1-6.9-.7-10 1.5v14"/>
+      </symbol>
+      <symbol id="ico-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="2.4"/>
+        <path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/>
+      </symbol>
+      <symbol id="ico-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="ico-switch" viewBox="0 0 24 24">
+        <path d="m21 3-.4 5.6L15 8M3 21l.4-5.6L9 16M4 9a8.6 8.6 0 0 1 16.6-.4M20 15a8.6 8.6 0 0 1-16.6.4"/>
+      </symbol>
+      <symbol id="ico-palm" viewBox="0 0 40 40">
+        <path d="M12.6 21.8 8.1 11.3a2.3 2.3 0 0 1 4.2-1.8l3.8 8.7-2.7-12.1a2.4 2.4 0 0 1 4.7-1l2.4 11.1-.4-12.1a2.4 2.4 0 0 1 4.8 0l.4 12.4L27 7.3a2.3 2.3 0 0 1 4.6.9L30 19.7c-.3 3.3.4 5.8-.6 9-2.1 7.9-11.6 10.5-17.8 4.3l-8-9.5c-2.1-2.6.9-5.7 3.5-3.8l6 5.1"/>
+        <path d="M13.1 24.8a8.8 8.8 0 0 1 6 5.1M33 24.5a13 13 0 0 1-1.9 7.2M36.7 25.8a16 16 0 0 1-1.1 5.5"/>
+      </symbol>
+      <symbol id="ico-point" viewBox="0 0 40 40">
+        <path d="M14.2 34.7 5.9 24.2c-2.5-3.3.9-6.7 4-4.4l4.6 3.9V8.1a2.8 2.8 0 1 1 5.6 0v11.1-2a2.8 2.8 0 0 1 5.6 0v3.1-1a2.7 2.7 0 0 1 5.4 0v2.4a2.6 2.6 0 0 1 5.2.4v4.5c0 3.7-2 6.7-4.1 9.4h-16z"/>
+        <path d="M27.8 1.5q.7 5.1 5.6 5.7-4.9.7-5.6 5.7-.6-5-5.6-5.7 5-.6 5.6-5.7ZM7.4 7v7m-3.5-3.5h7"/>
+      </symbol>
+      <symbol id="ico-smile" viewBox="0 0 40 40">
+        <circle cx="20" cy="20.5" r="15.5"/>
+        <path d="M11.5 18.7a3 3 0 0 1 5.6 0m5.8 0a3 3 0 0 1 5.6 0M13 24.9a8.4 8.4 0 0 0 14 0"/>
+      </symbol>
+      <symbol id="ico-peace" viewBox="0 0 40 40">
+        <path d="m14 17.8-4.6-12a2.7 2.7 0 0 1 5.1-1.9l6 13.5L26 4a2.7 2.7 0 0 1 5.1 1.8l-4 12.3M8.8 25.3c-.6 7.3 4.3 12.1 11.6 12.1 7.9 0 11.9-5 11.9-12v-3.7c0-2.6-2.4-4-5.4-3.4l-7 1.5c-3.4.8-3 5 .5 5.1l5.5.1c-4.6.8-7 3.8-7.4 6.4"/>
+        <path d="M8.6 21.2a2.8 2.8 0 0 1 4.9-2.7l4 6.5a2.7 2.7 0 0 1-4.7 2.8l-3.3-5.4a2.6 2.6 0 0 0-4.3 2.9l3.1 4.6a2.8 2.8 0 0 0 4.7-2"/>
+      </symbol>
+    </defs>
+  </svg>
 
-<h1>摄像头权限测试</h1>
+  <main id="scene" class="scene">
+    <div class="landscape" aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="./assets/night-mobile.webp">
+        <img id="painting" src="./assets/night.webp" alt="" fetchpriority="high" draggable="false">
+      </picture>
+      <div class="beacon"></div>
+    </div>
+    <div class="shade"></div>
+    <canvas id="magic" aria-hidden="true"></canvas>
 
-<div class="row">
-  <button id="btnOpen">打开摄像头</button>
-  <button id="btnStop" disabled>停止</button>
-  <button id="btnSwitch" disabled>切换摄像头</button>
-</div>
+    <header class="masthead">
+      <div class="brand"><img src="./assets/tree.svg" width="41" height="46" alt="">圣诞奇遇</div>
+      <nav class="utilities" aria-label="场景设置">
+        <button class="circle music" id="music" type="button" aria-label="开启音乐" title="开启音乐" aria-pressed="false">
+          <svg class="icon"><use href="#ico-music"/></svg>
+        </button>
+        <button class="circle" id="fullscreen" type="button" aria-label="全屏" title="全屏" hidden>
+          <svg class="icon"><use href="#ico-expand"/></svg>
+        </button>
+        <button class="guide" id="guide" type="button" aria-label="玩法说明" aria-haspopup="dialog" title="玩法说明">
+          <svg class="icon"><use href="#ico-guide"/></svg><span>玩法说明</span>
+        </button>
+      </nav>
+    </header>
 
-<div class="row">
-  <label>分辨率：
-    <select id="res">
-      <option value="640x480">640 x 480</option>
-      <option value="1280x720">1280 x 720</option>
-      <option value="1920x1080">1920 x 1080</option>
-    </select>
-  </label>
-</div>
+    <section id="greeting" class="greeting" aria-label="圣诞祝福">
+      <div class="lettering">
+        <h1 lang="en"><span>Merry</span> <span>Christmas</span></h1>
+        <svg class="spark a"><use href="#ico-star"/></svg>
+        <svg class="spark b"><use href="#ico-star"/></svg>
+        <svg class="spark c"><use href="#ico-star"/></svg>
+        <svg class="spark d"><use href="#ico-star"/></svg>
+        <svg class="spark e"><use href="#ico-star"/></svg>
+      </div>
+      <p class="invitation">比个耶，拆开送给你的圣诞礼物</p>
+      <div id="start-panel" class="start-panel">
+        <button id="camera" class="primary" type="button">
+          <svg class="icon"><use href="#ico-camera"/></svg>开启摄像头
+        </button>
+        <p class="privacy"><svg class="icon"><use href="#ico-lock"/></svg>画面仅在本机处理，不会上传</p>
+      </div>
+      <div class="live" id="live" hidden>
+        <div class="viewfinder">
+          <video id="preview" autoplay playsinline muted aria-label="本机摄像头预览"></video>
+          <span class="indicator" aria-hidden="true"></span>
+        </div>
+        <div class="live-controls">
+          <p id="camera-status" role="status">等待相机授权…</p>
+          <div>
+            <button id="stop" type="button">取消</button>
+            <button id="switch" type="button" aria-label="切换摄像头" title="切换摄像头" hidden>
+              <svg class="icon"><use href="#ico-switch"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<video id="video" autoplay playsinline muted></video>
+    <div class="actions" role="group" aria-label="对镜头做动作，也可以直接点按下方按钮">
+      <button type="button" data-action="palm">
+        <svg class="gesture"><use href="#ico-palm"/></svg>
+        <span><b>张开手掌</b><small>唤来飘雪</small></span>
+      </button>
+      <button type="button" data-action="point">
+        <svg class="gesture"><use href="#ico-point"/></svg>
+        <span><b>伸出食指</b><small>画出星光</small></span>
+      </button>
+      <button type="button" data-action="smile">
+        <svg class="gesture"><use href="#ico-smile"/></svg>
+        <span><b>露出微笑</b><small>绽放烟花</small></span>
+      </button>
+      <button type="button" data-action="peace" aria-haspopup="dialog">
+        <svg class="gesture"><use href="#ico-peace"/></svg>
+        <span><b>比个耶</b><small>拆开礼物</small></span>
+      </button>
+    </div>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <noscript>请启用浏览器的 JavaScript 来拆开礼物。</noscript>
+  </main>
 
-<div id="status" class="info">等待操作…</div>
+  <dialog id="instructions" class="instructions" aria-labelledby="how-title">
+    <button class="circle close" type="button" aria-label="关闭玩法说明" data-close><svg class="icon"><use href="#ico-close"/></svg></button>
+    <img src="./assets/tree.svg" alt="" width="43" height="48">
+    <h2 id="how-title">玩法说明</h2>
+    <p>打开摄像头，让脸和整只手出现在画面里。<br>每个动作保持半秒，等魔法出现。</p>
+    <ul>
+      <li><svg class="gesture"><use href="#ico-palm"/></svg><div><b>张开手掌</b><span>下一场大雪，左右移动手掌就能改变风向。</span></div></li>
+      <li><svg class="gesture"><use href="#ico-point"/></svg><div><b>伸出食指</b><span>收起其他手指，用指尖在夜空画出星光。</span></div></li>
+      <li><svg class="gesture"><use href="#ico-smile"/></svg><div><b>露出微笑</b><span>对着镜头笑一笑，点亮一场烟花。</span></div></li>
+      <li><svg class="gesture"><use href="#ico-peace"/></svg><div><b>比个耶</b><span>拆开礼物。张开手左右挥动翻页，握拳收起。</span></div></li>
+    </ul>
+    <p class="manual">不用摄像头也能玩。直接点下方手势或树下的礼物，拖动指尖或鼠标还能画星光。</p>
+    <button class="primary" type="button" data-close>知道了</button>
+  </dialog>
 
-<script>
-const video   = document.getElementById('video');
-const statusEl= document.getElementById('status');
-const btnOpen = document.getElementById('btnOpen');
-const btnStop = document.getElementById('btnStop');
-const btnSwitch = document.getElementById('btnSwitch');
-const resSel  = document.getElementById('res');
-
-let stream = null;
-let devices = [];
-let deviceIndex = 0;
-
-function setStatus(msg, cls) {
-  statusEl.textContent = msg;
-  statusEl.className = cls || 'info';
-}
-
-// 1. 先检查是否安全上下文
-function checkContext() {
-  const secure = window.isSecureContext;
-  const proto  = location.protocol;
-  setStatus(
-    `安全上下文: ${secure}\n` +
-    `协议: ${proto}\n` +
-    `浏览器媒体接口: ${navigator.mediaDevices ? '存在' : '不存在'}`,
-    secure && navigator.mediaDevices ? 'info' : 'err'
-  );
-  if (!secure || !navigator.mediaDevices) {
-    setStatus(
-      `当前无法调用摄像头。\n` +
-      `原因：页面不是安全上下文（需 HTTPS 或 http://localhost）。\n` +
-      `你现在是: ${proto}\n` +
-      `解决办法：用本地服务器打开，例如在目录下运行\n` +
-      `  python -m http.server 8000\n` +
-      `然后访问 http://localhost:8000`,
-      'err'
-    );
-    btnOpen.disabled = true;
-  }
-}
-
-// 2. 枚举摄像头（需要先获得一次权限，标签才会有名字）
-async function listDevices() {
-  try {
-    devices = await navigator.mediaDevices.enumerateDevices();
-    devices = devices.filter(d => d.kind === 'videoinput');
-    btnSwitch.disabled = devices.length < 2;
-    const labels = devices.map((d, i) => `${i}: ${d.label || '(无名称)'}`).join('\n');
-    setStatus(`发现 ${devices.length} 个摄像头:\n${labels}`, 'info');
-  } catch (e) {
-    setStatus('枚举设备失败: ' + e.message, 'err');
-  }
-}
-
-// 3. 打开摄像头
-async function openCamera() {
-  try {
-    if (stream) {
-      stream.getTracks().forEach(t => t.stop());
-      stream = null;
-    }
-
-    const [w, h] = resSel.value.split('x').map(Number);
-    const constraints = {
-      video: {
-        width: { ideal: w },
-        height: { ideal: h },
-        deviceId: devices[deviceIndex] ? { exact: devices[deviceIndex].deviceId } : undefined
-      },
-      audio: false
-    };
-
-    setStatus('请求摄像头权限…（如弹窗请点击“允许”）', 'info');
-    stream = await navigator.mediaDevices.getUserMedia(constraints);
-    video.srcObject = stream;
-    await video.play();
-
-    const track = stream.getVideoTracks()[0];
-    const settings = track.getSettings();
-    setStatus(
-      `✅ 摄像头已打开\n` +
-      `设备: ${track.label || '(无名称)'}\n` +
-      `实际分辨率: ${settings.width} x ${settings.height}\n` +
-      `帧率: ${settings.frameRate || '未知'}`,
-      'ok'
-    );
-
-    btnStop.disabled = false;
-    // 拿到权限后再枚举，此时 label 才有值
-    await listDevices();
-  } catch (e) {
-    let hint = '';
-    if (e.name === 'NotAllowedError')      hint = '用户拒绝了权限，或浏览器已阻止该网站。\n请到地址栏左侧的锁/摄像头图标里改为“允许”，然后刷新。';
-    else if (e.name === 'NotFoundError')   hint = '没有找到摄像头设备。';
-    else if (e.name === 'NotReadableError')hint = '摄像头被其他程序占用（如会议软件、相机 App）。';
-    else if (e.name === 'OverconstrainedError') hint = '所选分辨率不被支持，换个分辨率试试。';
-    else if (e.name === 'SecurityError')   hint = '安全策略阻止（非 HTTPS / 非 localhost）。';
-    setStatus(`❌ 打开失败\n错误名: ${e.name}\n错误信息: ${e.message}\n${hint}`, 'err');
-  }
-}
-
-// 4. 停止
-function stopCamera() {
-  if (stream) {
-    stream.getTracks().forEach(t => t.stop());
-    stream = null;
-    video.srcObject = null;
-  }
-  btnStop.disabled = true;
-  setStatus('已停止', 'info');
-}
-
-// 5. 切换摄像头
-async function switchCamera() {
-  if (devices.length < 2) return;
-  deviceIndex = (deviceIndex + 1) % devices.length;
-  await openCamera();
-}
-
-btnOpen.addEventListener('click', openCamera);
-btnStop.addEventListener('click', stopCamera);
-btnSwitch.addEventListener('click', switchCamera);
-
-checkContext();
-</script>
+  <dialog id="album" class="album" aria-labelledby="gift-title" aria-describedby="album-hint">
+    <h2 id="gift-title" class="sr-only">给你的圣诞礼物</h2>
+    <div class="album-tools">
+      <button id="album-stop" type="button" hidden><span class="indicator"></span>关闭摄像头</button>
+      <button class="circle" aria-label="收起礼物" data-close type="button"><svg class="icon"><use href="#ico-close"/></svg></button>
+    </div>
+    <div class="parcel" aria-hidden="true">
+      <div class="parcel-box"></div><div class="parcel-lid"><i></i></div>
+    </div>
+    <div class="keepsake">
+      <div class="print" id="print">
+        <div class="photo-frame">
+          <img id="photo" alt="" draggable="false">
+          <p id="photo-error" hidden>这张照片暂时没能打开。<button id="retry-photo" type="button">再试一次</button></p>
+        </div>
+        <p id="caption" aria-live="polite"></p>
+        <div class="signature" aria-hidden="true">Merry Christmas</div>
+      </div>
+      <div class="pages">
+        <button class="circle" id="prev" type="button" aria-label="上一张"><svg class="icon"><use href="#ico-arrow"/></svg></button>
+        <span id="count" aria-live="polite"></span>
+        <button class="circle" id="next" type="button" aria-label="下一张"><svg class="icon"><use href="#ico-arrow"/></svg></button>
+      </div>
+      <p id="album-hint"></p>
+    </div>
+  </dialog>
 </body>
 </html>
