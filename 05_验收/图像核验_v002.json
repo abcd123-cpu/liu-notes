@@ -1,0 +1,187 @@
+{
+  "source": "8a88c2f999bdcf81441d1f6415a367209a2acd541ba56715d064a2e28444bb5e",
+  "candidate": "3db51423e868dd9e33c7c4e3eaeb74b584b60898298de3d33de4ea64742353cd",
+  "pairs": {
+    "back": {
+      "dimensions": [
+        864,
+        1184
+      ],
+      "changed_pixels": 298901,
+      "max_abs_error_per_channel": 34,
+      "mean_abs_channel_delta": 0.81322142
+    },
+    "face": {
+      "dimensions": [
+        1440,
+        1800
+      ],
+      "changed_pixels": 2398456,
+      "max_abs_error_per_channel": 59,
+      "mean_abs_channel_delta": 2.65128691
+    },
+    "face_left45": {
+      "dimensions": [
+        1440,
+        1800
+      ],
+      "changed_pixels": 1868025,
+      "max_abs_error_per_channel": 56,
+      "mean_abs_channel_delta": 2.24391358
+    },
+    "face_lens": {
+      "dimensions": [
+        1440,
+        1800
+      ],
+      "changed_pixels": 2339178,
+      "max_abs_error_per_channel": 58,
+      "mean_abs_channel_delta": 2.58055478
+    },
+    "face_right45": {
+      "dimensions": [
+        1440,
+        1800
+      ],
+      "changed_pixels": 1980978,
+      "max_abs_error_per_channel": 52,
+      "mean_abs_channel_delta": 2.19006276
+    },
+    "faceBag": {
+      "dimensions": [
+        800,
+        1000
+      ],
+      "changed_pixels": 569291,
+      "max_abs_error_per_channel": 76,
+      "mean_abs_channel_delta": 2.6997775
+    },
+    "faceBoot": {
+      "dimensions": [
+        800,
+        1000
+      ],
+      "changed_pixels": 381747,
+      "max_abs_error_per_channel": 37,
+      "mean_abs_channel_delta": 2.44123708
+    },
+    "faceHand": {
+      "dimensions": [
+        1000,
+        1250
+      ],
+      "changed_pixels": 847394,
+      "max_abs_error_per_channel": 76,
+      "mean_abs_channel_delta": 2.0247592
+    },
+    "faceHandAngled": {
+      "dimensions": [
+        1000,
+        1250
+      ],
+      "changed_pixels": 819423,
+      "max_abs_error_per_channel": 62,
+      "mean_abs_channel_delta": 1.96003333
+    },
+    "faceLens": {
+      "dimensions": [
+        800,
+        1000
+      ],
+      "changed_pixels": 378711,
+      "max_abs_error_per_channel": 83,
+      "mean_abs_channel_delta": 1.24049625
+    },
+    "faceStraw": {
+      "dimensions": [
+        800,
+        1000
+      ],
+      "changed_pixels": 505576,
+      "max_abs_error_per_channel": 19,
+      "mean_abs_channel_delta": 1.87644083
+    },
+    "faceSuit": {
+      "dimensions": [
+        800,
+        1000
+      ],
+      "changed_pixels": 719799,
+      "max_abs_error_per_channel": 76,
+      "mean_abs_channel_delta": 4.36953708
+    },
+    "faceWood": {
+      "dimensions": [
+        800,
+        1000
+      ],
+      "changed_pixels": 544658,
+      "max_abs_error_per_channel": 42,
+      "mean_abs_channel_delta": 3.48771292
+    },
+    "front": {
+      "dimensions": [
+        1120,
+        1534
+      ],
+      "changed_pixels": 596406,
+      "max_abs_error_per_channel": 67,
+      "mean_abs_channel_delta": 1.25433546
+    },
+    "left": {
+      "dimensions": [
+        864,
+        1184
+      ],
+      "changed_pixels": 316111,
+      "max_abs_error_per_channel": 52,
+      "mean_abs_channel_delta": 0.96252144
+    },
+    "left45": {
+      "dimensions": [
+        864,
+        1184
+      ],
+      "changed_pixels": 323728,
+      "max_abs_error_per_channel": 57,
+      "mean_abs_channel_delta": 1.07307047
+    },
+    "right": {
+      "dimensions": [
+        864,
+        1184
+      ],
+      "changed_pixels": 303479,
+      "max_abs_error_per_channel": 73,
+      "mean_abs_channel_delta": 0.96875978
+    },
+    "right45": {
+      "dimensions": [
+        864,
+        1184
+      ],
+      "changed_pixels": 348833,
+      "max_abs_error_per_channel": 56,
+      "mean_abs_channel_delta": 1.19982613
+    }
+  },
+  "body_materials": [
+    "01   全身 v001 · 服饰与底座",
+    "02   H3 · 眉眼与草帽",
+    "03   颈部与发束 · 颜色过渡",
+    "04   掌心 · 握孔",
+    "视口 · 采样色"
+  ],
+  "white": {
+    "dimensions": [
+      1440,
+      1800
+    ],
+    "changed_pixels": 514,
+    "max_abs_error_per_channel": 1,
+    "mean_abs_channel_delta": 6.61e-05
+  },
+  "boards": 8,
+  "pages": 9,
+  "verified_links": 53
+}
