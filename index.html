@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>摄像头测试</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 18px; }
+  .row { margin: 10px 0; }
+  button { padding: 8px 16px; font-size: 14px; cursor: pointer; margin-right: 8px; }
+  video { width: 100%; max-width: 640px; background: #000; border-radius: 6px; margin-top: 12px; }
+  #status { margin-top: 12px; padding: 10px; border-radius: 6px; font-size: 14px; white-space: pre-wrap; }
+  .ok   { background: #e6f4ea; color: #137333; }
+  .err  { background: #fce8e6; color: #c5221f; }
+  .info { background: #e8f0fe; color: #1a73e8; }
+</style>
+</head>
+<body>
+
+<h1>摄像头权限测试</h1>
+
+<div class="row">
+  <button id="btnOpen">打开摄像头</button>
+  <button id="btnStop" disabled>停止</button>
+  <button id="btnSwitch" disabled>切换摄像头</button>
+</div>
+
+<div class="row">
+  <label>分辨率：
+    <select id="res">
+      <option value="640x480">640 x 480</option>
+      <option value="1280x720">1280 x 720</option>
+      <option value="1920x1080">1920 x 1080</option>
+    </select>
+  </label>
+</div>
+
+<video id="video" autoplay playsinline muted></video>
+
+<div id="status" class="info">等待操作…</div>
+
+<script>
+const video   = document.getElementById('video');
+const statusEl= document.getElementById('status');
+const btnOpen = document.getElementById('btnOpen');
+const btnStop = document.getElementById('btnStop');
+const btnSwitch = document.getElementById('btnSwitch');
+const resSel  = document.getElementById('res');
+
+let stream = null;
+let devices = [];
+let deviceIndex = 0;
+
+function setStatus(msg, cls) {
+  statusEl.textContent = msg;
+  statusEl.className = cls || 'info';
+}
+
+// 1. 先检查是否安全上下文
+function checkContext() {
+  const secure = window.isSecureContext;
+  const proto  = location.protocol;
+  setStatus(
+    `安全上下文: ${secure}\n` +
+    `协议: ${proto}\n` +
+    `浏览器媒体接口: ${navigator.mediaDevices ? '存在' : '不存在'}`,
+    secure && navigator.mediaDevices ? 'info' : 'err'
+  );
+  if (!secure || !navigator.mediaDevices) {
+    setStatus(
+      `当前无法调用摄像头。\n` +
+      `原因：页面不是安全上下文（需 HTTPS 或 http://localhost）。\n` +
+      `你现在是: ${proto}\n` +
+      `解决办法：用本地服务器打开，例如在目录下运行\n` +
+      `  python -m http.server 8000\n` +
+      `然后访问 http://localhost:8000`,
+      'err'
+    );
+    btnOpen.disabled = true;
+  }
+}
+
+// 2. 枚举摄像头（需要先获得一次权限，标签才会有名字）
+async function listDevices() {
+  try {
+    devices = await navigator.mediaDevices.enumerateDevices();
+    devices = devices.filter(d => d.kind === 'videoinput');
+    btnSwitch.disabled = devices.length < 2;
+    const labels = devices.map((d, i) => `${i}: ${d.label || '(无名称)'}`).join('\n');
+    setStatus(`发现 ${devices.length} 个摄像头:\n${labels}`, 'info');
+  } catch (e) {
+    setStatus('枚举设备失败: ' + e.message, 'err');
+  }
+}
+
+// 3. 打开摄像头
+async function openCamera() {
+  try {
+    if (stream) {
+      stream.getTracks().forEach(t => t.stop());
+      stream = null;
+    }
+
+    const [w, h] = resSel.value.split('x').map(Number);
+    const constraints = {
+      video: {
+        width: { ideal: w },
+        height: { ideal: h },
+        deviceId: devices[deviceIndex] ? { exact: devices[deviceIndex].deviceId } : undefined
+      },
+      audio: false
+    };
+
+    setStatus('请求摄像头权限…（如弹窗请点击“允许”）', 'info');
+    stream = await navigator.mediaDevices.getUserMedia(constraints);
+    video.srcObject = stream;
+    await video.play();
+
+    const track = stream.getVideoTracks()[0];
+    const settings = track.getSettings();
+    setStatus(
+      `✅ 摄像头已打开\n` +
+      `设备: ${track.label || '(无名称)'}\n` +
+      `实际分辨率: ${settings.width} x ${settings.height}\n` +
+      `帧率: ${settings.frameRate || '未知'}`,
+      'ok'
+    );
+
+    btnStop.disabled = false;
+    // 拿到权限后再枚举，此时 label 才有值
+    await listDevices();
+  } catch (e) {
+    let hint = '';
+    if (e.name === 'NotAllowedError')      hint = '用户拒绝了权限，或浏览器已阻止该网站。\n请到地址栏左侧的锁/摄像头图标里改为“允许”，然后刷新。';
+    else if (e.name === 'NotFoundError')   hint = '没有找到摄像头设备。';
+    else if (e.name === 'NotReadableError')hint = '摄像头被其他程序占用（如会议软件、相机 App）。';
+    else if (e.name === 'OverconstrainedError') hint = '所选分辨率不被支持，换个分辨率试试。';
+    else if (e.name === 'SecurityError')   hint = '安全策略阻止（非 HTTPS / 非 localhost）。';
+    setStatus(`❌ 打开失败\n错误名: ${e.name}\n错误信息: ${e.message}\n${hint}`, 'err');
+  }
+}
+
+// 4. 停止
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(t => t.stop());
+    stream = null;
+    video.srcObject = null;
+  }
+  btnStop.disabled = true;
+  setStatus('已停止', 'info');
+}
+
+// 5. 切换摄像头
+async function switchCamera() {
+  if (devices.length < 2) return;
+  deviceIndex = (deviceIndex + 1) % devices.length;
+  await openCamera();
+}
+
+btnOpen.addEventListener('click', openCamera);
+btnStop.addEventListener('click', stopCamera);
+btnSwitch.addEventListener('click', switchCamera);
+
+checkContext();
+</script>
+</body>
+</html>
